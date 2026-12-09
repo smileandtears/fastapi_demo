@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>枫落 的个人主页</title>
+    <style>
+        :root {
+            --paper: #f5efe2;
+            --ink: #32291f;
+            --ink-soft: #6f6351;
+            --red: #a63c2f;
+            --red-deep: #7c2a1f;
+            --line: rgba(50, 41, 31, .12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+            color: var(--ink);
+            background:
+                radial-gradient(1200px 820px at 50% -10%, #fbf6ea, #f5efe2 55%, #ece1cb);
+            overflow: hidden;
+        }
+
+        /* ---- 飘落的枫叶 ---- */
+        .leaf {
+            position: fixed;
+            top: -12vh;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: fall linear infinite;
+            will-change: transform, opacity;
+        }
+        .leaf svg { width: 100%; height: 100%; display: block; }
+
+        @keyframes fall {
+            0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            12%  { opacity: var(--o, .55); }
+            88%  { opacity: var(--o, .55); }
+            100% { transform: translate3d(var(--dx, 50px), 118vh, 0) rotate(var(--rot, 360deg)); opacity: 0; }
+        }
+
+        /* ---- 卷轴卡片 ---- */
+        .scroll {
+            position: relative;
+            z-index: 2;
+            width: min(480px, 94vw);
+            padding: 60px 48px 44px;
+            background: rgba(255, 253, 247, .76);
+            border: 1px solid var(--line);
+            box-shadow: 0 26px 60px rgba(90, 66, 32, .12);
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+        .scroll::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid var(--line);
+            pointer-events: none;
+        }
+
+        /* 印章 */
+        .seal {
+            position: absolute;
+            top: 26px;
+            right: 30px;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--red);
+            color: #f7f1e3;
+            font-family: "STKaiti", "KaiTi", serif;
+            font-size: 24px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 4px 10px rgba(124, 42, 31, .28);
+            transform: rotate(4deg);
+        }
+
+        .leaf-icon {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 22px;
+            color: var(--red);
+            opacity: .9;
+        }
+
+        h1 {
+            font-size: 34px;
+            letter-spacing: .12em;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .greeting {
+            font-size: 14px;
+            letter-spacing: .2em;
+            color: var(--ink-soft);
+        }
+
+        .poem {
+            margin: 26px auto 30px;
+            font-family: "STKaiti", "KaiTi", serif;
+            font-size: 17px;
+            line-height: 2;
+            letter-spacing: .06em;
+            color: var(--ink);
+        }
+        .poem .from {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            letter-spacing: .18em;
+            color: var(--ink-soft);
+        }
+
+        .divider {
+            width: 120px;
+            height: 1px;
+            margin: 0 auto 28px;
+            background: linear-gradient(90deg, transparent, var(--line), transparent);
+            position: relative;
+        }
+        .divider::after {
+            content: "❁";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: var(--red);
+            background: #fdfaf1;
+            padding: 0 8px;
+        }
+
+        /* ---- 信息列表 ---- */
+        .info {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        .info .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 13px 4px;
+            font-size: 14px;
+            border-bottom: 1px dashed var(--line);
+        }
+        .info .row:last-child { border-bottom: none; }
+        .info .label {
+            color: var(--ink-soft);
+            letter-spacing: .12em;
+        }
+        .info .label::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 10px;
+            background: var(--red);
+            transform: rotate(45deg);
+        }
+        .info .value {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* ---- 操作按钮 ---- */
+        .actions { display: flex; gap: 14px; }
+        .actions a, .actions button {
+            flex: 1;
+            padding: 12px 0;
+            font-family: inherit;
+            font-size: 15px;
+            letter-spacing: .18em;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all .2s;
+        }
+        .actions a {
+            background: var(--red);
+            color: #f7f1e3;
+            border: 1px solid var(--red);
+        }
+        .actions a:hover { background: var(--red-deep); border-color: var(--red-deep); }
+        .actions form { flex: 1; display: flex; }
+        .actions button {
+            width: 100%;
+            background: transparent;
+            color: var(--ink-soft);
+            border: 1px solid var(--line);
+        }
+        .actions button:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+        @media (max-width: 480px) {
+            .scroll { padding: 52px 28px 36px; }
+            h1 { font-size: 28px; }
+            .seal { right: 20px; top: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 枫叶图形定义 -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="maple" viewBox="0 0 100 100">
+            <path fill="currentColor" d="M50 2 L62 18 L88 16 L78 36 L96 56 L70 58 L78 84 L58 72 L50 70 L42 72 L22 84 L30 58 L4 56 L22 36 L12 16 L38 18 Z"/>
+            <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M50 70 L50 96"/>
+        </symbol>
+    </svg>
+
+    <!-- 飘落的枫叶 -->
+    <span class="leaf" style="left:6%;  width:30px; height:30px; color:#b8442f; --dx:70px;  --rot:400deg; --o:.5;  animation-duration:16s; animation-delay:-3s;"></span>
+    <span class="leaf" style="left:16%; width:22px; height:22px; color:#a63c2f; --dx:40px;  --rot:320deg; --o:.45; animation-duration:13s; animation-delay:-8s;"></span>
+    <span class="leaf" style="left:30%; width:36px; height:36px; color:#c0563a; --dx:-30px; --rot:520deg; --o:.4;  animation-duration:19s; animation-delay:-6s;"></span>
+    <span class="leaf" style="left:48%; width:20px; height:20px; color:#8f2f1f; --dx:25px;  --rot:280deg; --o:.5;  animation-duration:12s; animation-delay:-1s;"></span>
+    <span class="leaf" style="left:62%; width:28px; height:28px; color:#b8442f; --dx:60px;  --rot:460deg; --o:.42; animation-duration:15s; animation-delay:-10s;"></span>
+    <span class="leaf" style="left:76%; width:34px; height:34px; color:#a63c2f; --dx:-45px; --rot:380deg; --o:.48; animation-duration:18s; animation-delay:-4s;"></span>
+    <span class="leaf" style="left:88%; width:24px; height:24px; color:#c0563a; --dx:-20px; --rot:340deg; --o:.44; animation-duration:14s; animation-delay:-7s;"></span>
+    <span class="leaf" style="left:94%; width:26px; height:26px; color:#8f2f1f; --dx:-55px; --rot:440deg; --o:.4;  animation-duration:17s; animation-delay:-12s;"></span>
+
+    <!-- 卷轴内容 -->
+    <div class="scroll">
+        <div class="seal">枫</div>
+
+        <div class="leaf-icon">
+            <svg viewBox="0 0 100 100"><use href="#maple"/></svg>
+        </div>
+
+        <h1>枫落</h1>
+        <p class="greeting">欢 迎 回 来</p>
+
+        <div class="poem">
+            停车坐爱枫林晚，霜叶红于二月花
+            <span class="from">—— 唐 · 杜牧《山行》</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="info">
+            <div class="row">
+                <span class="label">用户 ID</span>
+                <span class="value">1</span>
+            </div>
+            <div class="row">
+                <span class="label">用户名</span>
+                <span class="value">枫落</span>
+            </div>
+            <div class="row">
+                <span class="label">注册时间</span>
+                <span class="value">2026-12-09 23:00</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="/page/">我的主页</a>
+            <form method="post" action="/logout">
+                <button type="submit">退出登录</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

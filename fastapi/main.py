@@ -1,3 +1,4 @@
+import hmac
 from contextlib import asynccontextmanager
 from hashlib import sha256
 
@@ -39,6 +40,29 @@ def hash_password(password: str) -> str:
     return sha256(password.encode("utf-8")).hexdigest()
 
 
+# 会话签名密钥：用于对 Cookie 做 HMAC 签名，防止伪造（生产环境请改为环境变量）
+SECRET_KEY = b"please-change-me-to-a-random-secret"
+SESSION_COOKIE = "session"
+
+
+def sign_cookie(username: str) -> str:
+    """生成签名后的会话值：用户名.签名"""
+    sig = hmac.new(SECRET_KEY, username.encode("utf-8"), sha256).hexdigest()
+    return f"{username}.{sig}"
+
+
+def verify_cookie(value: str) -> str | None:
+    """校验会话签名，通过则返回用户名，否则返回 None"""
+    try:
+        username, sig = value.rsplit(".", 1)
+    except ValueError:
+        return None
+    expected = hmac.new(SECRET_KEY, username.encode("utf-8"), sha256).hexdigest()
+    if not hmac.compare_digest(expected, sig):
+        return None
+    return username
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # 启动时自动建表（前提是数据库已存在）
@@ -77,10 +101,14 @@ async def login(request: Request, username: str = Form(...), password: str = For
                     (username, hashed),
                 )
                 conn.commit()
-                return RedirectResponse(url="/page/", status_code=303)
+                resp = RedirectResponse(url="/home", status_code=303)
+                resp.set_cookie(SESSION_COOKIE, sign_cookie(username), httponly=True)
+                return resp
 
             if row[1] == hashed:
-                return RedirectResponse(url="/page/", status_code=303)
+                resp = RedirectResponse(url="/home", status_code=303)
+                resp.set_cookie(SESSION_COOKIE, sign_cookie(username), httponly=True)
+                return resp
             return templates.TemplateResponse(
                 request,
                 "result.html",
@@ -92,6 +120,45 @@ async def login(request: Request, username: str = Form(...), password: str = For
             "result.html",
             {"success": False, "message": f"数据库操作失败：{e}"},
         )
+
+
+@app.get("/home", response_class=HTMLResponse)
+async def home(request: Request):
+    """登录后的个人主页"""
+    username = verify_cookie(request.cookies.get(SESSION_COOKIE, ""))
+    if username is None:
+        return RedirectResponse(url="/", status_code=303)
+
+    try:
+        with get_conn() as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT id, username, created_at FROM users WHERE username = %s",
+                (username,),
+            )
+            row = cur.fetchone()
+    except psycopg2.Error as e:
+        return templates.TemplateResponse(
+            request,
+            "result.html",
+            {"success": False, "message": f"数据库操作失败：{e}"},
+        )
+
+    if row is None:
+        return RedirectResponse(url="/", status_code=303)
+
+    user = {"id": row[0], "username": row[1], "created_at": row[2]}
+    return templates.TemplateResponse(
+        request,
+        "home.html",
+        {"request": request, "user": user},
+    )
+
+
+@app.post("/logout")
+async def logout():
+    resp = RedirectResponse(url="/", status_code=303)
+    resp.delete_cookie(SESSION_COOKIE)
+    return resp
 
 
 @app.get("/items/{item_id}")
