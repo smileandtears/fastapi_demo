@@ -3,7 +3,8 @@ from hashlib import sha256
 
 import psycopg2
 from fastapi import FastAPI, Path, Form, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 templates = Jinja2Templates(directory="templates")
@@ -76,18 +77,10 @@ async def login(request: Request, username: str = Form(...), password: str = For
                     (username, hashed),
                 )
                 conn.commit()
-                return templates.TemplateResponse(
-                    request,
-                    "result.html",
-                    {"success": True, "message": f"注册成功，欢迎你，{username}！"},
-                )
+                return RedirectResponse(url="/page/", status_code=303)
 
             if row[1] == hashed:
-                return templates.TemplateResponse(
-                    request,
-                    "result.html",
-                    {"success": True, "message": f"登录成功，欢迎回来，{username}！"},
-                )
+                return RedirectResponse(url="/page/", status_code=303)
             return templates.TemplateResponse(
                 request,
                 "result.html",
@@ -108,3 +101,6 @@ async def read_item(item_id: int=Path(...,gt=0,lt=100), q: str = 'test',descript
 @app.get("/items/item_list")
 async def get_item_list(skip: int, limit: int = 10):
     return {"skip": skip, "limit": limit}
+
+# 主页：挂载 page 文件夹（含 index.html 和 style.css）
+app.mount("/page", StaticFiles(directory="templates/page", html=True), name="page")
