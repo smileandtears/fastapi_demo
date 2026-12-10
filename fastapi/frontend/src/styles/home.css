@@ -7,19 +7,163 @@
     --line: rgba(50, 41, 31, .12);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
+.home-page {
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
     font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
     color: var(--ink);
     background:
         radial-gradient(1200px 820px at 50% -10%, #fbf6ea, #f5efe2 55%, #ece1cb);
     overflow: hidden;
+}
+
+/* ---- 主内容区 ---- */
+.main {
+    margin-left: 240px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* ---- 左侧导航栏 ---- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 44px 24px 28px;
+    background: rgba(255, 253, 247, .66);
+    border-right: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+    z-index: 3;
+    box-sizing: border-box;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+}
+
+.sidebar-seal {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    color: #f7f1e3;
+    font-family: "STKaiti", "KaiTi", serif;
+    font-size: 22px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 4px 10px rgba(124, 42, 31, .28);
+    transform: rotate(4deg);
+    flex-shrink: 0;
+}
+
+.sidebar-name {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: var(--ink);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    letter-spacing: .12em;
+    text-align: left;
+    color: var(--ink-soft);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.nav-item::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    opacity: .5;
+}
+
+.nav-item:hover {
+    color: var(--ink);
+    background: rgba(50, 41, 31, .05);
+}
+
+.nav-item.active {
+    color: var(--red);
+    background: rgba(166, 60, 47, .08);
+    font-weight: 600;
+}
+
+.nav-item.active::before {
+    opacity: 1;
+}
+
+.sidebar-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: .16em;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.logout-btn:hover {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+/* ---- 占位内容 ---- */
+.placeholder {
+    text-align: center;
+}
+
+.placeholder-title {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--ink);
+    margin-bottom: 12px;
+}
+
+.placeholder-sub {
+    font-size: 14px;
+    letter-spacing: .2em;
+    color: var(--ink-soft);
 }
 
 /* ---- 飘落的枫叶 ---- */
@@ -201,4 +345,27 @@ h1 {
     .scroll { padding: 52px 28px 36px; }
     h1 { font-size: 28px; }
     .seal { right: 20px; top: 20px; }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+    }
+    .sidebar-brand { margin-bottom: 0; }
+    .sidebar-name { display: none; }
+    .sidebar-nav { flex-direction: row; gap: 2px; }
+    .nav-item { width: auto; padding: 8px 12px; white-space: nowrap; }
+    .nav-item::before { display: none; }
+    .sidebar-footer { padding-top: 0; border-top: none; }
+    .logout-btn { width: auto; padding: 8px 12px; white-space: nowrap; }
+    .main { margin-left: 0; }
 }

@@ -12,3 +12,6 @@ DB_CONFIG = {
 # 会话签名密钥：用于对 Cookie 做 HMAC 签名，防止伪造（生产环境请改为环境变量）
 SECRET_KEY = os.getenv("SECRET_KEY", "please-change-me-to-a-random-secret").encode("utf-8")
 SESSION_COOKIE = "session"
+
+# 会话有效期（秒），默认 7 天
+SESSION_MAX_AGE = int(os.getenv("SESSION_MAX_AGE", "604800"))

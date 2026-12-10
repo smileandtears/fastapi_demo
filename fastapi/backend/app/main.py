@@ -56,12 +56,12 @@ async def index():
 
 @app.get("/home", include_in_schema=False)
 async def home():
-    return _serve_frontend("home.html")
+    return _serve_frontend("index.html")
 
 
 @app.get("/register", include_in_schema=False)
 async def register():
-    return _serve_frontend("register.html")
+    return _serve_frontend("index.html")
 
 
 if __name__ == "__main__":

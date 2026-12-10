@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 from psycopg2 import errors
 from pydantic import BaseModel
 
-from ..config import SESSION_COOKIE
+from ..config import SESSION_COOKIE, SESSION_MAX_AGE
 from ..database import get_conn
 from ..security import hash_password, sign_cookie
 
@@ -67,7 +67,12 @@ async def login(payload: Credentials):
 
             if row[1] == hashed:
                 resp = JSONResponse({"success": True})
-                resp.set_cookie(SESSION_COOKIE, sign_cookie(username), httponly=True)
+                resp.set_cookie(
+                    SESSION_COOKIE,
+                    sign_cookie(username, SESSION_MAX_AGE),
+                    httponly=True,
+                    max_age=SESSION_MAX_AGE,
+                )
                 return resp
 
             return JSONResponse({"success": False, "message": "密码错误，请重新输入。"})

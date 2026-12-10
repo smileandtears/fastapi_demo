@@ -1,6 +1,6 @@
 # FastAPI + Vite 示例项目
 
-前后端分离的登录示例：后端使用 **FastAPI**，前端使用 **Vite** 构建。
+前后端分离的登录示例：后端使用 **FastAPI**，前端使用 **React + Vite** 构建。
 
 ## 目录结构
 
@@ -18,14 +18,16 @@ fastapi/
 │   │       └── demo.py      # 示例接口
 │   ├── requirements.txt
 │   └── schema.sql           # 建表 SQL
-└── frontend/                # Vite 前端
-    ├── index.html           # 登录页
-    ├── home.html            # 登录后的主页
-    ├── vite.config.js       # 构建配置 + /api 开发代理
+└── frontend/                # React + Vite 前端
+    ├── index.html           # SPA 入口
+    ├── vite.config.js       # React 插件 + /api 开发代理
     ├── package.json
-    ├── src/                 # JS / CSS 源码
-    │   ├── login.js / login.css
-    │   └── home.js / home.css
+    ├── src/                 # React 源码
+    │   ├── main.jsx         # 应用入口
+    │   ├── App.jsx          # 路由（/、/register、/home）
+    │   ├── api.js           # 接口封装
+    │   ├── pages/           # 登录 / 注册 / 主页组件
+    │   └── styles/          # 全局与各页面样式
     └── public/              # 原样拷贝到 dist 的静态资源
         └── page/            # 个人主页（/page/）
 ```
@@ -78,3 +80,4 @@ npm run dev           # http://localhost:5173
 
 - 数据库默认连接 `192.168.239.128:5432`，可通过环境变量 `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USER` / `DB_PASSWORD` 覆盖。
 - 会话签名密钥通过 `SECRET_KEY` 环境变量配置（生产环境请务必修改）。
+- 会话有效期通过 `SESSION_MAX_AGE` 环境变量配置（单位秒，默认 7 天）。

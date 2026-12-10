@@ -1,6 +1,5 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-    height: 100vh;
+.login-page {
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -41,6 +40,7 @@ body {
     transition: opacity 0.2s;
 }
 .card button:hover { opacity: 0.9; }
+.card button:disabled { opacity: 0.6; cursor: not-allowed; }
 .card .error {
     color: #c62828;
     font-size: 14px;
