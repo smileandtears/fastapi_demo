@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册</title>
+</head>
+<body>
+    <div class="card">
+        <h1>注册账号</h1>
+        <p class="subtitle">创建你的账号</p>
+        <p class="error" id="error" hidden></p>
+        <p class="success" id="success" hidden></p>
+        <form id="register-form">
+            <input type="text" name="username" placeholder="用户名" required>
+            <input type="password" name="password" placeholder="密码" required>
+            <input type="password" name="confirm" placeholder="确认密码" required>
+            <button type="submit">注 册</button>
+        </form>
+        <p class="switch">已有账号？<a href="/">去登录</a></p>
+    </div>
+    <script type="module" src="/src/register.js"></script>
+</body>
+</html>
