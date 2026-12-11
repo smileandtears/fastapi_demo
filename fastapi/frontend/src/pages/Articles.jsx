@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import CodeBlock from '../components/CodeBlock'
 import { createArticle, deleteArticle, getArticle, importArticle, listArticles } from '../api'
 
 function formatDate(value) {
@@ -103,7 +104,12 @@ export default function Articles() {
           <h2 className="article-detail-title">{viewing.title}</h2>
           <p className="article-date">{formatDate(viewing.created_at)}</p>
           <div className="markdown">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{viewing.content}</ReactMarkdown>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{ pre: CodeBlock }}
+            >
+              {viewing.content}
+            </ReactMarkdown>
           </div>
         </div>
       </div>
