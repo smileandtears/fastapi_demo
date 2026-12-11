@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { register } from '../api'
+import MapleLeaves from '../components/MapleLeaves'
 import '../styles/login.css'
 
 export default function Register() {
@@ -39,10 +40,18 @@ export default function Register() {
   }
 
   return (
-    <div className="login-page">
-      <div className="card">
+    <div className="auth-page">
+      <MapleLeaves />
+      <div className="scroll">
+        <div className="seal">注</div>
+
+        <div className="leaf-icon">
+          <svg viewBox="0 0 100 100"><use href="#maple" /></svg>
+        </div>
+
         <h1>注册账号</h1>
         <p className="subtitle">创建你的账号</p>
+
         {error && <p className="error">{error}</p>}
         {success && <p className="success">{success}</p>}
         <form onSubmit={handleSubmit}>
@@ -51,6 +60,7 @@ export default function Register() {
           <input type="password" name="confirm" placeholder="确认密码" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
           <button type="submit" disabled={loading}>{loading ? '注册中…' : '注 册'}</button>
         </form>
+
         <p className="switch">已有账号？<Link to="/">去登录</Link></p>
       </div>
     </div>

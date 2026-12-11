@@ -75,9 +75,14 @@ npm run dev           # http://localhost:5173
 - `POST /api/auth/login`：登录，成功写入会话 Cookie。
 - `POST /api/auth/logout`：退出，清除会话 Cookie。
 - `GET /api/me`：返回当前登录用户信息，未登录返回 401。
+- `GET /api/articles`：文章列表。
+- `POST /api/articles`：发布文章（title、content）。
+- `GET /api/articles/{id}`：文章详情。
+- `DELETE /api/articles/{id}`：删除文章。
 
 ## 配置说明
 
 - 数据库默认连接 `192.168.239.128:5432`，可通过环境变量 `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USER` / `DB_PASSWORD` 覆盖。
 - 会话签名密钥通过 `SECRET_KEY` 环境变量配置（生产环境请务必修改）。
 - 会话有效期通过 `SESSION_MAX_AGE` 环境变量配置（单位秒，默认 7 天）。
+- MongoDB 默认连接 `192.168.239.128:27017`（库 `fastapi_demo`），可通过 `MONGO_HOST` / `MONGO_PORT` / `MONGO_USER` / `MONGO_PASSWORD` / `MONGO_DB` 覆盖。

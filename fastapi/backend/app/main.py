@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .database import init_db
-from .routers import auth, demo, users
+from .routers import articles, auth, demo, users
 
 # Vite 构建产物目录（frontend/dist）
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
@@ -26,6 +26,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="FastAPI Demo", lifespan=lifespan)
 
 # ---- API 路由 ----
+app.include_router(articles.router)
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(demo.router)

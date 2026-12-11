@@ -1,1 +1,20 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ---- 飘落的枫叶（登录 / 注册 / 主页共用） ---- */
+.leaf {
+    position: fixed;
+    top: -12vh;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    animation: fall linear infinite;
+    will-change: transform, opacity;
+}
+.leaf svg { width: 100%; height: 100%; display: block; }
+
+@keyframes fall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    12%  { opacity: var(--o, .55); }
+    88%  { opacity: var(--o, .55); }
+    100% { transform: translate3d(var(--dx, 50px), 118vh, 0) rotate(var(--rot, 360deg)); opacity: 0; }
+}

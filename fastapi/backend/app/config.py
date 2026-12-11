@@ -15,3 +15,11 @@ SESSION_COOKIE = "session"
 
 # 会话有效期（秒），默认 7 天
 SESSION_MAX_AGE = int(os.getenv("SESSION_MAX_AGE", "604800"))
+
+# MongoDB 配置（可通过环境变量覆盖）
+MONGO_HOST = os.getenv("MONGO_HOST", "192.168.239.128")
+MONGO_PORT = int(os.getenv("MONGO_PORT", "27017"))
+MONGO_USER = os.getenv("MONGO_USER", "admin")
+MONGO_PASSWORD = os.getenv("MONGO_PASSWORD", "123456")
+MONGO_DB = os.getenv("MONGO_DB", "fastapi_demo")
+MONGO_URI = f"mongodb://{MONGO_USER}:{MONGO_PASSWORD}@{MONGO_HOST}:{MONGO_PORT}/"
